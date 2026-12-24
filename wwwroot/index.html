@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroLink · Wind farm monitor</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<script type="module" src="stream.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="mark.svg" alt="" width="34" height="34">AeroLink</div>
+  <span class="divider"></span><span class="subtitle">Wind farm monitoring</span>
+  <span id="status" role="status">Connecting</span>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="eyebrow" id="mode">WEBRTC &nbsp; / &nbsp; LOCAL SESSION</div><h1>Stream monitor</h1></div>
+    <a class="button" id="open" target="_blank" rel="noopener">Open receiver <svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M10 5H4v15h15v-6"/></svg></a>
+  </div>
+  <div class="stage">
+    <section id="screen" aria-label="Received video">
+      <video autoplay playsinline muted></video>
+      <div class="shade"></div>
+      <div class="overlay top"><span id="live">WAIT</span><span id="camera">CAM 01 &nbsp; / &nbsp; North Ridge</span></div>
+      <div id="notice" aria-live="polite">Negotiating stream…</div>
+      <div class="overlay bottom">
+        <span id="clock"></span><span id="format"></span>
+        <button title="Toggle fullscreen" aria-label="Toggle fullscreen" id="expand"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      </div>
+    </section>
+    <aside class="panel">
+      <h2><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Stream controls</h2>
+      <label for="source">Video source</label>
+      <select id="source"><option value="sim">Wind farm simulator</option><option value="cam">Local webcam</option></select>
+      <div class="line"><label for="cap">Bitrate limit</label><output id="limit" for="cap">2.5 Mbps</output></div>
+      <input id="cap" type="range" min="250" max="5000" step="250" value="2500">
+      <div class="ends"><span>250 kbps</span><span>5 Mbps</span></div>
+      <dl>
+        <div><dt>Video codec</dt><dd id="codec">—</dd></div>
+        <div><dt>Receivers</dt><dd id="count">0</dd></div>
+        <div><dt>Session time</dt><dd id="timer">00:00:00</dd></div>
+      </dl>
+      <button id="toggle" disabled>Starting…</button>
+    </aside>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <section class="panel telemetry">
+    <div class="line"><h2><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Receiver telemetry</h2>
+    <button id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button></div>
+    <div id="metrics"></div>
+  </section>
+  <footer><span id="note">Simulated landscape · Video only</span><span>WebRTC &nbsp; / &nbsp; DTLS-SRTP</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build signaling server
+        run: dotnet build --configuration Release
+      - name: Check browser scripts
+        run: |
+          node --check wwwroot/farm.js
+          node --check wwwroot/stream.js
+      - name: Test telemetry and CSV export
+        run: node tests/stats.test.mjs
