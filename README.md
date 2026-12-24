@@ -1,5 +1,7 @@
 # AeroLink · WebRTC wind farm monitor
 
+**[Try the live demo](https://srohitsuryaa21.github.io/aerolink-webrtc/)**
+
 [![Build and test](https://github.com/srohitsuryaa21/aerolink-webrtc/actions/workflows/ci.yml/badge.svg)](https://github.com/srohitsuryaa21/aerolink-webrtc/actions/workflows/ci.yml)
 
 AeroLink streams a simulated wind farm to browser receivers and shows how each video stream responds to a change in available bitrate. A C# service coordinates the connections. The browser sends the video directly to each receiver over WebRTC.
