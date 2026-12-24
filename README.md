@@ -1,3 +1,5 @@
+<img src="wwwroot/mark.svg" width="76" height="76" alt="">
+
 # AeroLink · WebRTC wind farm monitor
 
 **[Try the live demo](https://srohitsuryaa21.github.io/aerolink-webrtc/)**
